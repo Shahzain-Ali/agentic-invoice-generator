@@ -25,6 +25,34 @@ Ideal for **marketing agencies**, **e-commerce**, **SaaS**, and **software house
 
 ---
 
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    subgraph Input
+        F[Web form]
+        G[Google Sheets]
+        X[Excel upload]
+    end
+    F & G & X --> UI[Streamlit UI]
+    UI -->|POST /generate_invoices| API[FastAPI]
+    API --> FMT[Row formatter]
+    FMT --> VAL{Validation<br/>fields · dates · numbers}
+    VAL -->|invalid| ERR[Row skipped with reason,<br/>no model call]
+    VAL -->|valid, totals added| A1[Validation Agent]
+    A1 -->|handoff| A2[Template Agent<br/>Jinja2 HTML]
+    A2 -->|handoff| A3[Delivery Agent]
+    A3 --> PDF[PDF<br/>pdfkit + wkhtmltopdf]
+    A3 --> MAIL[Gmail SMTP<br/>PDF attached]
+    PDF --> UI
+```
+
+Each client row goes through the same path, one after another. A row that fails validation is skipped with the reason before any model call, and the rest of the batch carries on. A bad row costs nothing and never produces a wrong invoice.
+
+The [`n8n-workflow/`](n8n-workflow) folder holds a second, no-code version of the same pipeline built in n8n with Gemini.
+
+---
+
 ## 🧰 Tech Stack
 
 | Layer | Technology |

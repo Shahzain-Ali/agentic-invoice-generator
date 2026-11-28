@@ -211,13 +211,10 @@ invoice_validation_agent = Agent(
 async def process_client(client_data):
     formatted_data = format_google_sheet_row(client_data)
 
-    # ✅ Convert to proper JSON string
     data_json = json.dumps(formatted_data)
 
-    # ✅ Validate invoice data
     validate_data = validate_invoice_data(data_json)
 
-    # ✅ Pass validated JSON to agent
     prompt = f"Process this invoice data: {validate_data}"
     result = await Runner.run(invoice_validation_agent, prompt, run_config=config)
 
@@ -230,7 +227,13 @@ async def process_all_clients(all_client_data):
 
     results = []
     for client in all_client_data:
-        res = await process_client(client)
+        try:
+            res = await process_client(client)
+        except ValueError as e:
+            # Bad row: report it and move on, without calling the model.
+            name = str(client.get("client_name", "Unknown")).strip() or "Unknown"
+            logger.warning("Skipped %s: %s", name, e)
+            res = json.dumps({"client_name": name, "status": f"Skipped: {e}", "pdf_path": None})
         results.append(res)
         await asyncio.sleep(2)
 
