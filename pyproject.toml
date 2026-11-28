@@ -1,7 +1,7 @@
 [project]
 name = "invoicegenerator"
 version = "0.1.0"
-description = "Add your description here"
+description = "Turns client rows from Google Sheets or Excel into validated PDF invoices and emails them."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -16,4 +16,12 @@ dependencies = [
     "gspread>=6.2.1",
     "google-auth>=2.41.1",
     "requests>=2.32.5",
+    "python-dotenv>=1.0.0",
+    "pandas>=2.0.0",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

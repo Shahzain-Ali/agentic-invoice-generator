@@ -2,18 +2,13 @@ from datetime import datetime, timedelta
 import json
 
 
-# Helper function — sheet ke record ko schema me convert karta hai
-
 def format_google_sheet_row(row: dict) -> dict:
     """Convert Google Sheet flat data into structured invoice schema."""
-    # ✅ Fix: Convert string to dict if needed
-
     def parse_date(value):
         """Handle Excel serial, blank, or proper date strings safely."""
         if isinstance(value, (float, int)):
             return datetime.fromordinal(datetime(1899, 12, 30).toordinal() + int(value)).strftime("%Y-%m-%d")
         elif not value or str(value).strip() == "":
-            # Default: today’s date
             return datetime.today().strftime("%Y-%m-%d")
         else:
             # Ensure correct format

@@ -1,5 +1,4 @@
 import io
-from pprint import pprint
 import zipfile
 import streamlit as st
 import requests
@@ -208,7 +207,6 @@ with tab1:
                 
                     if response.status_code == 200:
                         st.session_state.generated_results = response.json()
-                        print("Data Successfully Recieved From FastAPI:\n",st.session_state.generated_results)
                     else:
                         st.error(f"❌ Error: {response.status_code} - {response.text}")
                 except Exception as e:
@@ -250,9 +248,7 @@ with tab2:
                # 👇 yahan sheet1 ki jagah apni sheet ka exact naam likh:
                sheet = client.open_by_key(google_sheet_id).worksheet("Form responses 1")
 
-               # Data nikal lo
                data = sheet.get_all_records()
-               print("Google Sheet Data:\n", data)
 
                df = pd.DataFrame(data)
 
@@ -376,7 +372,6 @@ if st.session_state.generated_results:
             details_df = pd.DataFrame()
         
         if not details_df.empty:
-            print('Details Available:\n', details_df)
             
             # Required columns
             column_order = ['client_name', 'email', 'status', 'pdf_path']

@@ -1,8 +1,10 @@
 from fastapi import FastAPI,Request
 from fastapi.middleware.cors import CORSMiddleware
 from ..agents.runner import process_all_clients # type:ignore
-from pprint import pprint
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 app = FastAPI(title="Automated Invoice Generator")
@@ -21,19 +23,13 @@ app.add_middleware(
 
 @app.post("/generate_invoices")
 async def generate_invoices_endpoint(request: Request):
-    body = await request.json()  # JSON body lo
-    print("📄 Starting invoice generation from Google Sheet...\n")
-    pprint(body)
-
-    # Sheet data nikalo
+    body = await request.json()
     all_client_data = body.get("data", [])
+    logger.info("Starting invoice generation for %d rows", len(all_client_data))
 
     results = await process_all_clients(all_client_data)
 
-    # Pretty print results
-    print('\n' + '='*70)
-    print(f'✅ INVOICE PROCESSING COMPLETE - {len(results)} clients processed')
-    print('='*70 + '\n')
+    logger.info("Invoice processing complete: %d clients", len(results))
 
     for idx, result in enumerate(results, 1):
         try:
@@ -41,16 +37,10 @@ async def generate_invoices_endpoint(request: Request):
             clean_result = result.replace("```json", "").replace("```", "").strip()
             data = json.loads(clean_result)
 
-            print(f"[{idx}] {data.get('client_name', 'Unknown')}")
-            print(f"    📧 {data.get('email', 'N/A')}")
-            print(f"    {data.get('status', 'Unknown')}")
-            print(f"    📄 {data.get('pdf_path', 'N/A')}")
-            print()
+            logger.info("[%d] %s: %s (%s)", idx, data.get("client_name", "Unknown"),
+                        data.get("status", "Unknown"), data.get("pdf_path", "N/A"))
         except Exception as e:
-            print(f"[{idx}] Error parsing result: {e}")
-            print()
-
-    print('='*70 + '\n')
+            logger.warning("[%d] Could not parse agent result: %s", idx, e)
 
     return {
         "status": "success",

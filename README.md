@@ -1,6 +1,11 @@
 # AutoInvoice AI – Agentic Invoice Generator & Sender
 
-**AutoInvoice AI** is an **agentic automation tool** built with AI to **generate, customize, and send invoices automatically** — in just **~35 seconds per client**.
+[![tests](https://github.com/Shahzain-Ali/agentic-invoice-generator/actions/workflows/tests.yml/badge.svg)](https://github.com/Shahzain-Ali/agentic-invoice-generator/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![OpenAI Agents SDK](https://img.shields.io/badge/OpenAI-Agents_SDK-412991?logo=openai&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+**AutoInvoice AI** is an **agentic automation tool** built with AI to **generate, customize, and send invoices automatically** in about **35 seconds per client** in demo runs.
 It pulls data from **forms**, **Google Sheets**, or **Excel files**, creates **PDF invoices**, and emails them directly to clients.
 
 Ideal for **marketing agencies**, **e-commerce**, **SaaS**, and **software houses** looking to save hours on manual billing.
@@ -13,10 +18,10 @@ Ideal for **marketing agencies**, **e-commerce**, **SaaS**, and **software house
 - 📊 **Multiple Data Sources:** Input via **web form**, **Google Sheets**, or **Excel upload**
 - 🧾 **PDF Generation:** Creates styled invoices using **Jinja2 templates** and **pdfkit**
 - 📧 **Email Delivery:** Sends invoices via **Gmail SMTP** with attachments
-- ⚙️ **Scalable MVP:** Handles 2–5 clients in demo mode (~35 sec/invoice)
+- ⚙️ **Batch runs:** Processes clients one after another; tested with 2–5 clients per run
 - 🖥️ **Real-Time Progress:** **Streamlit UI** shows live status — *Fetching → Generating → Sending*
 - 📦 **Download Options:** Download individual PDFs or all invoices as a **ZIP**
-- 🛡️ **Robust Error Handling:** Graceful fallbacks for template loading, JSON parsing, and email sending
+- 🛡️ **Validation first:** Bad rows (missing fields, wrong dates, non-numeric hours) are rejected before any agent runs, and template, JSON and email errors return a clear status instead of crashing
 
 ---
 
@@ -139,20 +144,27 @@ streamlit run frontend/userInterface.py
 
 ---
 
-## 📺 Demo
+## 🧪 Tests
 
-[Project Demo Video](https://youtube.com/your-video-link) *(Coming Soon)* — *Coming Soon*
+```bash
+pip install pytest
+pytest -q
+```
+
+Unit tests cover the input validation and the Sheet/Excel row formatter. They need no API keys and run on every push in GitHub Actions.
 
 ---
 
 ## 📜 License
 
 This project is licensed under the **MIT License**.
-© 2025 Shahzain Ali
+© 2025 Shahzain Ali, Founder, Agentive Solutions
 
 ---
 
 ## 💬 Connect
 
+- 🌐 Portfolio: [shahzainaliportfolio-website-vert.vercel.app](https://shahzainaliportfolio-website-vert.vercel.app/)
+- 🔗 LinkedIn: [linkedin.com/in/shahzain-ali1](https://www.linkedin.com/in/shahzain-ali1)
 - 💻 GitHub: [Shahzain Ali](https://github.com/Shahzain-Ali)
-- 📧 Email: alishahzain604@gmail.com
+- 📧 Email: enshahzainali110@gmail.com

@@ -27,7 +27,7 @@ class InvoiceData(BaseModel):
 
     class Config:
         extra = "ignore"  # Allow extra fields
-# print(invoice_validation_agent_prompt)
+
 
 
 
